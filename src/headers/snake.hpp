@@ -14,5 +14,5 @@ struct Snake
 {
     std::vector<Position> body {};
     Direction direction {};
-    int score {};
+    int score {0};
 };

@@ -22,6 +22,14 @@ struct Playground
         }
     }
 
+    bool is_space_game(Position p)
+    {
+        if (p.y < height && p.x < width) {
+            return grid[p.y][p.x] == '.';
+        }
+        return false;
+    }
+
     void display()
     {
         for (int y{0}; y<height; y++){

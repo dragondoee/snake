@@ -26,6 +26,7 @@ int main() {
         // ---
         Playground game = Playground(10, 15, std::vector<std::vector<char>> (10, std::vector(15, '.')));
         game.generate_walls();
+        game.spawn_food();
         game.display();
         // ---
 

@@ -3,6 +3,7 @@
 
 #include "position.hpp"
 #include "snake.hpp"
+#include "random.hpp"
 
 struct Playground
 {
@@ -28,6 +29,22 @@ struct Playground
             return grid[p.y][p.x] == '.';
         }
         return false;
+    }
+
+    void spawn_food()
+    {
+        std::vector<Position> free_case {};
+        for (int y{0}; y<height; y++){
+            for (int x{0}; x<width; x++){
+                if (is_space_game(Position (y, x)))
+                {
+                    free_case.push_back(Position (y, x));
+                }
+            }
+        }
+        std::cout << size(free_case) << std::endl;
+        Position spawn = free_case[random_int(0, size(free_case))];
+        grid[spawn.y][spawn.x] = 'a';
     }
 
     void display()

@@ -3,6 +3,7 @@
 #include <thread>
 
 #include <terminal_ctrl.hpp>
+#include "playground.cpp"
 
 int main() {
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -21,6 +22,13 @@ int main() {
         terminal_ctrl::set_cursor_position(1, 1);
 
         std::cout << "Snake template\n";
+
+        // ---
+        Playground game = Playground(10, 15, std::vector<std::vector<char>> (10, std::vector(15, '.')));
+        game.generate_walls();
+        game.display();
+        // ---
+
         std::cout << "Appuyez sur Echap pour quitter\n";
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu

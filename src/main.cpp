@@ -47,7 +47,7 @@ Playground init_game(int board)
     }
     Playground game = Playground(size, size, std::vector<std::vector<char>> (size, std::vector(size, '.')));
     game.generate_walls();
-    // game.spawn_food();
+    game.spawn_food();
 
     return game;
 }
@@ -73,7 +73,6 @@ int main() {
         std::cout << "Snake template\n";
 
         // ---
-        game.spawn_food();
         game.display();
         // ---
 
@@ -84,6 +83,20 @@ int main() {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
             }
+
+            // Snake directions
+            if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                std::cout << *key << '\n';
+            } 
+            else if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                std::cout << *key << '\n';
+            } 
+            else if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                std::cout << *key << '\n';
+            } 
+            else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                std::cout << *key << '\n';
+            } 
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu

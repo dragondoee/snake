@@ -3,7 +3,7 @@
 #include <thread>
 
 #include <terminal_ctrl.hpp>
-#include "playground.cpp"
+#include "playground.hpp"
 
 int select_board()
 {

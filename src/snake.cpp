@@ -2,7 +2,7 @@
 #include <vector>
 
 // Initialisation du serpent avec une position de départ et une taille initiale.
-void init(Position spawn,int length, Direction direction)
+void Snake::init(Position spawn,int length, Direction direction)
 {
     Snake const snake{
         .body = std::vector<Position> {spawn},
@@ -11,24 +11,19 @@ void init(Position spawn,int length, Direction direction)
 }
 
 // Changer la direction du serpent
-void changeDirection(Snake snake, Direction direction)
+void Snake::changeDirection(Direction direction)
 {
-    snake.direction = direction;
+    direction = direction;
 }
 
 // Déplacer le serpent d'une case
-void changePosition(Snake snake)
+void Snake::changePosition()
 {
 
 }
 
 // Vérifier si le serpent se heurte à lui-même
-void selfColide(Snake snake)
+void Snake::selfCollide()
 {
 
-}
-
-int main()
-{
-    return 0;
 }

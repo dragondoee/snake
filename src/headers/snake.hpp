@@ -4,10 +4,10 @@
 #include "position.hpp"
 
 enum class Direction {
-    up,
-    down,
-    left,
-    right,
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT,
 };
 
 struct Snake
@@ -15,4 +15,9 @@ struct Snake
     std::vector<Position> body {};
     Direction direction {};
     int score {0};
+
+    void init(Position spawn,int length, Direction direction);
+    void changeDirection(Direction direction);
+    void changePosition();
+    void selfCollide();
 };

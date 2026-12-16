@@ -18,7 +18,6 @@ struct Snake
 
     Snake(Position spawn,int length, Direction direction);
     void set_direction(Direction next_direction);
-    Position next_position();
+    Position next_position(Position current_position);
     void change_position();
-    void self_collide();
 };

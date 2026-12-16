@@ -31,22 +31,15 @@ void Snake::set_direction(Direction next_direction)
     direction = next_direction;
 }
 
-Position Snake::next_position()
+Position Snake::next_position(Position current_position)
 {
-    Position head{body[0]};
     Position step{val_direction(direction)};
 
-    return {head.y + step.y, head.x + step.x};
+    return {current_position.y + step.y, current_position.x + step.x};
 }
 
 // Déplacer le serpent d'une case
 void Snake::change_position()
-{
-
-}
-
-// Vérifier si le serpent se heurte à lui-même
-void Snake::self_collide()
 {
 
 }

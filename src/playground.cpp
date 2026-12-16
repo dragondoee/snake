@@ -42,6 +42,27 @@ void Playground::generate_food()
     grid[spawn.y][spawn.x] = Sprite::Food;
 }
 
+void Playground::snake_collider(Snake snake)
+{
+    Position next_position{snake.next_position(snake.body[0])};
+    switch (grid[next_position.y][next_position.x])
+    {
+        case Sprite::Wall:
+            /* code */
+            break;
+        case Sprite::Snake:
+            /* code */
+            break;
+        case Sprite::Food:
+            snake.score +=1;
+            generate_food();
+            break;
+        default:
+            break;
+    }
+}
+
+
 bool Playground::is_space_game(Position p)
 {
     if (p.y < height && p.x < width) {

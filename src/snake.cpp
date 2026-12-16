@@ -1,14 +1,29 @@
 #include "snake.hpp"
 #include <vector>
 
-// Initialisation du serpent avec une position de départ et une taille initiale.
-void Snake::init(Position spawn,int length, Direction direction)
+Position get_direction(Direction direction){
+    switch (direction)
+    {
+        case Direction::UP    : return {-1, 0};
+        case Direction::DOWN  : return {1, 0};
+        case Direction::LEFT  : return {0, -1};
+        case Direction::RIGHT : return {0, 1};
+        default: return {0, 0};
+    }
+}
+
+Snake::Snake(Position spawn, int length, Direction dir)
+    : body{spawn}, direction{dir}, score{0}
 {
-    Snake snake{
-        .body = std::vector<Position> {spawn},
-        .direction = direction,
-        .score = 0
-    };
+    Position step{get_direction(dir)};
+    Position current{spawn};
+
+    for (int i{1}; i < length; i++)
+    {
+        current.x -= step.x;
+        current.y -= step.y;
+        body.push_back(current);
+    }
 }
 
 void Snake::set_direction(Direction next_direction)

@@ -37,7 +37,6 @@ void Playground::spawn_food()
             }
         }
     }
-    std::cout << size(free_case) << std::endl;
     Position spawn = free_case[random_int(0, size(free_case))];
     grid[spawn.y][spawn.x] = 'a';
 }

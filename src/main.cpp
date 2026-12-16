@@ -12,7 +12,7 @@ int select_board()
 
     std::cout << "Bienvenue dans le jeu du Snake" << std::endl;
     std::cout << "Choisissez la taille du plateau :" << std::endl;
-    std::cout << "1. Petit (15x15)" << std::endl;
+    std::cout << "1. Petit (10x10)" << std::endl;
     std::cout << "2. Moyen (20x20)" << std::endl;
     std::cout << "3. Grand (30x20)" << std::endl;
     do {
@@ -34,7 +34,7 @@ Playground init_game(int board)
     switch (board)
     {
         case 1:
-            size = 15;
+            size = 10;
             break;
         case 2:
             size = 20;
@@ -57,19 +57,9 @@ Playground init_game(int board)
     return game;
 }
 
-Snake init_snake()
-{
-    Snake snake {
-        std::vector<Position> {{7, 5}, {7, 4}, {7, 3}}, 
-        Direction::RIGHT, 
-        0
-    };
-    return snake;
-}
-
 int main() {
     Playground game = init_game(select_board());
-    Snake snake = init_snake();
+    Snake snake {{7, 5}, 3, Direction::RIGHT};
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme

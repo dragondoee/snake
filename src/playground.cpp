@@ -9,24 +9,25 @@
 void Playground::generate_walls()
 {
     for (int y{0}; y<height; y++){
-        grid[y][0] = '#';
-        grid[y][width-1] = '#';
+        grid[y][0] = Sprite::Wall;
+        grid[y][width-1] = Sprite::Wall;
     }
     for (int x{0}; x<width; x++){
-        grid[0][x] = '#';
-        grid[height-1][x] = '#';
+        grid[0][x] = Sprite::Wall;
+        grid[height-1][x] = Sprite::Wall;
     }
 }
 
-bool Playground::is_space_game(Position p)
+void Playground::generate_snake(Snake snake)
 {
-    if (p.y < height && p.x < width) {
-        return grid[p.y][p.x] == '.';
+    for(Position part : snake.body)
+    {
+        grid[part.y][part.x] = Sprite::Snake;
     }
-    return false;
+    grid[snake.body[0].y][snake.body[0].x] = Sprite::SnakeHead;
 }
 
-void Playground::spawn_food()
+void Playground::generate_food()
 {
     std::vector<Position> free_case {};
     for (int y{0}; y<height; y++){
@@ -38,14 +39,22 @@ void Playground::spawn_food()
         }
     }
     Position spawn = free_case[random_int(0, size(free_case))];
-    grid[spawn.y][spawn.x] = 'a';
+    grid[spawn.y][spawn.x] = Sprite::Food;
+}
+
+bool Playground::is_space_game(Position p)
+{
+    if (p.y < height && p.x < width) {
+        return grid[p.y][p.x] == Sprite::Default;
+    }
+    return false;
 }
 
 void Playground::display()
 {
     for (int y{0}; y<height; y++){
         for (int x{0}; x<width; x++){
-            std::cout << grid[y][x];
+            std::cout << static_cast<char>(grid[y][x]);
         }
         std::cout << std::endl;
     }

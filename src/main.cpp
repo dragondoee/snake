@@ -49,17 +49,17 @@ Playground init_game(int board)
     Playground game {
         size, 
         size, 
-        std::vector<std::vector<char>> (size, std::vector(size, '.'))
+        std::vector<std::vector<Sprite>> (size, std::vector(size, Sprite::Default))
     };
     game.generate_walls();
-    game.spawn_food();
+    game.generate_food();
 
     return game;
 }
 
 int main() {
     Playground game = init_game(select_board());
-    Snake snake {{7, 5}, 3, Direction::RIGHT};
+    Snake snake {{4, 4}, 3, Direction::RIGHT};
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -79,6 +79,7 @@ int main() {
         std::cout << "Snake template\n";
 
         // ---
+        game.generate_snake(snake);
         game.display();
         // ---
 

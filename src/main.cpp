@@ -4,6 +4,7 @@
 
 #include <terminal_ctrl.hpp>
 #include "playground.hpp"
+#include "snake.hpp"
 
 int select_board()
 {
@@ -45,15 +46,30 @@ Playground init_game(int board)
             size = 15;
             break;
     }
-    Playground game = Playground(size, size, std::vector<std::vector<char>> (size, std::vector(size, '.')));
+    Playground game {
+        size, 
+        size, 
+        std::vector<std::vector<char>> (size, std::vector(size, '.'))
+    };
     game.generate_walls();
     game.spawn_food();
 
     return game;
 }
 
+Snake init_snake()
+{
+    Snake snake {
+        std::vector<Position> {{7, 5}, {7, 4}, {7, 3}}, 
+        Direction::RIGHT, 
+        0
+    };
+    return snake;
+}
+
 int main() {
     Playground game = init_game(select_board());
+    Snake snake = init_snake();
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -86,16 +102,16 @@ int main() {
 
             // Snake directions
             if (*key == terminal_ctrl::KeyCode::KEY_UP) {
-                std::cout << *key << '\n';
+                snake.set_direction(Direction::UP);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
-                std::cout << *key << '\n';
+                snake.set_direction(Direction::DOWN);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
-                std::cout << *key << '\n';
+                snake.set_direction(Direction::LEFT);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
-                std::cout << *key << '\n';
+                snake.set_direction(Direction::RIGHT);
             } 
         }
 

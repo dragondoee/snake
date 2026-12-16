@@ -76,7 +76,7 @@ int main() {
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        std::cout << "Snake template\n";
+        std::cout << "Snake : Score - " << snake.score << "\n";
 
         // ---
         game.snake_collider(snake);

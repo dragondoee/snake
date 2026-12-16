@@ -43,7 +43,7 @@ void Playground::draw_food()
     grid[spawn.y][spawn.x] = Sprite::Food;
 }
 
-void Playground::snake_collider(Snake snake)
+void Playground::snake_collider(Snake &snake)
 {
     Position next_position{snake.next_position(snake.body[0])};
     switch (grid[next_position.y][next_position.x])

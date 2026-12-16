@@ -1,6 +1,4 @@
 #include "snake.hpp"
-#include <iostream>
-#include <vector>
 
 Position Snake::val_direction(Direction dir){
     switch (dir)

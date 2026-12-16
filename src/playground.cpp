@@ -2,8 +2,6 @@
 #include <vector>
 
 #include "playground.hpp"
-#include "position.hpp"
-#include "snake.hpp"
 #include "random.hpp"
 
 void Playground::draw_walls()

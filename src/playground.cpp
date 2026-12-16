@@ -54,7 +54,7 @@ void Playground::snake_collider(Snake snake)
             /* code */
             break;
         case Sprite::Food:
-            snake.score +=1;
+            snake.eat_food();
             draw_food();
             break;
         default:

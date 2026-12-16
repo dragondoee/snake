@@ -20,4 +20,5 @@ struct Snake
     void set_direction(Direction next_direction);
     Position next_position(Position current_position);
     void change_position();
+    void eat_food();
 };

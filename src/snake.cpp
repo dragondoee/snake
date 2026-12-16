@@ -43,3 +43,8 @@ void Snake::change_position()
 {
 
 }
+
+void Snake::eat_food()
+{
+    score +=1;
+}

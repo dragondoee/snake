@@ -20,6 +20,7 @@ void Playground::draw_walls()
 
 void Playground::draw_snake(Snake snake)
 {
+    grid[snake.butt.y][snake.butt.x] = Sprite::Default;
     for(Position part : snake.body)
     {
         grid[part.y][part.x] = Sprite::Snake;

@@ -51,8 +51,8 @@ Playground init_game(int board)
         size, 
         std::vector<std::vector<Sprite>> (size, std::vector(size, Sprite::Default))
     };
-    game.generate_walls();
-    game.generate_food();
+    game.draw_walls();
+    game.draw_food();
 
     return game;
 }
@@ -79,7 +79,7 @@ int main() {
         std::cout << "Snake template\n";
 
         // ---
-        game.generate_snake(snake);
+        game.draw_snake(snake);
         game.display();
         // ---
 

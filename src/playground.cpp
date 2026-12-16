@@ -6,7 +6,7 @@
 #include "snake.hpp"
 #include "random.hpp"
 
-void Playground::generate_walls()
+void Playground::draw_walls()
 {
     for (int y{0}; y<height; y++){
         grid[y][0] = Sprite::Wall;
@@ -18,7 +18,7 @@ void Playground::generate_walls()
     }
 }
 
-void Playground::generate_snake(Snake snake)
+void Playground::draw_snake(Snake snake)
 {
     for(Position part : snake.body)
     {
@@ -27,7 +27,7 @@ void Playground::generate_snake(Snake snake)
     grid[snake.body[0].y][snake.body[0].x] = Sprite::SnakeHead;
 }
 
-void Playground::generate_food()
+void Playground::draw_food()
 {
     std::vector<Position> free_case {};
     for (int y{0}; y<height; y++){
@@ -55,7 +55,7 @@ void Playground::snake_collider(Snake snake)
             break;
         case Sprite::Food:
             snake.score +=1;
-            generate_food();
+            draw_food();
             break;
         default:
             break;

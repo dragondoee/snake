@@ -5,7 +5,56 @@
 #include <terminal_ctrl.hpp>
 #include "playground.cpp"
 
+int select_board()
+{
+    int board{};
+
+    std::cout << "Bienvenue dans le jeu du Snake" << std::endl;
+    std::cout << "Choisissez la taille du plateau :" << std::endl;
+    std::cout << "1. Petit (15x15)" << std::endl;
+    std::cout << "2. Moyen (20x20)" << std::endl;
+    std::cout << "3. Grand (30x20)" << std::endl;
+    do {
+        if (std::cin.fail()) {
+            std::cout << "Veuillez entrer le numéro du plateau" << std::endl;
+            std::cin.clear();
+            std::cin.ignore(255, '\n');
+        }
+        std::cout << "board size : ";
+        std::cin >> board;
+    } while (board <=0 || board >3);
+    std::cout << std::endl;
+    return board;
+}
+
+Playground init_game(int board)
+{
+    int size{};
+    switch (board)
+    {
+        case 1:
+            size = 15;
+            break;
+        case 2:
+            size = 20;
+            break;
+        case 3:
+            size = 30;
+            break;
+        default:
+            size = 15;
+            break;
+    }
+    Playground game = Playground(size, size, std::vector<std::vector<char>> (size, std::vector(size, '.')));
+    game.generate_walls();
+    // game.spawn_food();
+
+    return game;
+}
+
 int main() {
+    Playground game = init_game(select_board());
+
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};
@@ -24,8 +73,6 @@ int main() {
         std::cout << "Snake template\n";
 
         // ---
-        Playground game = Playground(10, 15, std::vector<std::vector<char>> (10, std::vector(15, '.')));
-        game.generate_walls();
         game.spawn_food();
         game.display();
         // ---
@@ -40,7 +87,7 @@ int main() {
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
     }
 
     terminal_ctrl::restore_default_attributes();

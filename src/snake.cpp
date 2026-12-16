@@ -46,5 +46,9 @@ void Snake::change_position()
 
 void Snake::eat_food()
 {
+    Position step{val_direction(direction)};
+    Position last_part{body[size(body)-1]};
+
+    body.push_back({last_part.y - step.y, last_part.x - step.x});
     score +=1;
 }

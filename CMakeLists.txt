@@ -18,6 +18,7 @@ add_executable(snake
     lib/random.cpp lib/random.hpp
     src/snake.cpp
     src/playground.cpp
+    src/gamestate.cpp
     )
 target_compile_features(snake PRIVATE cxx_std_20)
 target_include_directories(snake PUBLIC "src/headers" lib)

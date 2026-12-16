@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 
+#include "gamestate.hpp"
 #include "playground.hpp"
 #include "random.hpp"
 
@@ -41,23 +42,21 @@ void Playground::draw_food()
     grid[spawn.y][spawn.x] = Sprite::Food;
 }
 
-void Playground::snake_collider(Snake &snake)
+bool Playground::snake_collider(Snake &snake)
 {
     Position next_position{snake.next_position(snake.body[0])};
     switch (grid[next_position.y][next_position.x])
     {
         case Sprite::Wall:
-            /* code */
-            break;
+            return true;
         case Sprite::Snake:
-            /* code */
-            break;
+            return true;
         case Sprite::Food:
             snake.eat_food();
             draw_food();
-            break;
+            return false;
         default:
-            break;
+            return false;
     }
 }
 

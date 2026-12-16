@@ -5,61 +5,11 @@
 #include <terminal_ctrl.hpp>
 #include "playground.hpp"
 #include "snake.hpp"
-
-int select_board()
-{
-    int board{};
-
-    std::cout << "Bienvenue dans le jeu du Snake" << std::endl;
-    std::cout << "Choisissez la taille du plateau :" << std::endl;
-    std::cout << "1. Petit (10x10)" << std::endl;
-    std::cout << "2. Moyen (20x20)" << std::endl;
-    std::cout << "3. Grand (30x20)" << std::endl;
-    do {
-        if (std::cin.fail()) {
-            std::cout << "Veuillez entrer le numéro du plateau" << std::endl;
-            std::cin.clear();
-            std::cin.ignore(255, '\n');
-        }
-        std::cout << "board size : ";
-        std::cin >> board;
-    } while (board <=0 || board >3);
-    std::cout << std::endl;
-    return board;
-}
-
-Playground init_game(int board)
-{
-    int size{};
-    switch (board)
-    {
-        case 1:
-            size = 10;
-            break;
-        case 2:
-            size = 20;
-            break;
-        case 3:
-            size = 30;
-            break;
-        default:
-            size = 15;
-            break;
-    }
-    Playground game {
-        size, 
-        size, 
-        std::vector<std::vector<Sprite>> (size, std::vector(size, Sprite::Default))
-    };
-    game.draw_walls();
-    game.draw_food();
-
-    return game;
-}
+#include "gamestate.hpp"
 
 int main() {
-    Playground game = init_game(select_board());
-    Snake snake {{4, 5}, 4, Direction::RIGHT};
+    GameState game {};
+    game.create_game();
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -76,13 +26,19 @@ int main() {
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        std::cout << "Snake : Score - " << snake.score << "\n";
+        std::cout << "Snake : Score - " << game.snake.score << "\n";
 
         // ---
-        game.snake_collider(snake);
-        snake.move();
-        game.draw_snake(snake);
-        game.display();
+        if (!game.gameover)
+        {
+            game.gameover = game.playground.snake_collider(game.snake);
+            game.snake.move();
+            game.playground.draw_snake(game.snake);
+            game.playground.display();
+        }
+        else {
+            std::cout << "FIN DU JEU" << "\n";
+        }
         // ---
 
         std::cout << "Appuyez sur Echap pour quitter\n";
@@ -95,21 +51,21 @@ int main() {
 
             // Snake directions
             if (*key == terminal_ctrl::KeyCode::KEY_UP) {
-                snake.set_direction(Direction::UP);
+                game.snake.set_direction(Direction::UP);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
-                snake.set_direction(Direction::DOWN);
+                game.snake.set_direction(Direction::DOWN);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
-                snake.set_direction(Direction::LEFT);
+                game.snake.set_direction(Direction::LEFT);
             } 
             else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
-                snake.set_direction(Direction::RIGHT);
+                game.snake.set_direction(Direction::RIGHT);
             } 
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(250));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
     terminal_ctrl::restore_default_attributes();

@@ -2,6 +2,7 @@
 
 ## Exécution du programme
 Développé et testé sur Linux (kubuntu)
+Utilisation des fichiers random, du projet de [Jules Fouchy](https://github.com/JulesFouchy) : https://github.com/Cours-Prog-Imac/S1-Prog-Workshop
 
 ## Organisation du code et choix d'implémentation
 - Snake :

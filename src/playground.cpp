@@ -29,31 +29,24 @@ void Playground::draw_snake(Snake snake)
 
 void Playground::draw_food()
 {
-    std::vector<Position> free_case {};
-    for (int y{0}; y<height; y++){
-        for (int x{0}; x<width; x++){
-            if (is_space_game(Position (y, x)))
-            {
-                free_case.push_back(Position (y, x));
-            }
-        }
+    std::vector<Position> free_case {get_default_case()};
+    if (size(free_case)>0)
+    {
+        Position spawn = free_case[random_int(0, size(free_case)-1)];
+        grid[spawn.y][spawn.x] = Sprite::Food;
     }
-    Position spawn = free_case[random_int(0, size(free_case))]; // TODO : fix if size = 0
-    grid[spawn.y][spawn.x] = Sprite::Food;
 }
 
 void Playground::random_wall(int quantity)
 {
-    std::vector<Position> spawn_zone {};
-    for (int y{1}; y<height-1; y++){
-        for (int x{1}; x<width-1; x++){
-            spawn_zone.push_back(Position (y, x));
-        }
-    }
+    std::vector<Position> spawn_zone {get_default_case()};
     for (int i{0}; i<quantity; i++)
     {
-        Position spawn = spawn_zone[random_int(0, size(spawn_zone))]; // TODO : fix if size = 0
-        grid[spawn.y][spawn.x] = Sprite::Wall;
+        if (size(spawn_zone)>0)
+        {
+            Position spawn = spawn_zone[random_int(0, size(spawn_zone))];
+            grid[spawn.y][spawn.x] = Sprite::Wall;
+        }
     }
 }
 
@@ -86,6 +79,20 @@ bool Playground::is_space_game(Position p)
         return grid[p.y][p.x] == Sprite::Default;
     }
     return false;
+}
+
+std::vector<Position> Playground::get_default_case()
+{
+    std::vector<Position> default_case {};
+    for (int y{0}; y<height; y++){
+        for (int x{0}; x<width; x++){
+            if (is_space_game({y, x}))
+            {
+                default_case.push_back({y, x});
+            }
+        }
+    }
+    return default_case;
 }
 
 void Playground::display()

@@ -87,8 +87,8 @@ void GameState::create_game()
         std::vector<std::vector<Sprite>> (size, std::vector(size, Sprite::Default))
     };
 
-    game_level(playground, select_difficulty(), size);
     playground.draw_walls();
+    game_level(playground, select_difficulty(), size);
     playground.draw_food();
 
     int middle{static_cast<int>(size/2)};

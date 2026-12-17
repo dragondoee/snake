@@ -25,5 +25,6 @@ struct Playground
     void custom_lvl();
     bool snake_collider(Snake &snake);
     bool is_space_game(Position p);
+    std::vector<Position> get_default_case();
     void display();
 };

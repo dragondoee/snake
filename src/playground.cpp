@@ -38,8 +38,28 @@ void Playground::draw_food()
             }
         }
     }
-    Position spawn = free_case[random_int(0, size(free_case))];
+    Position spawn = free_case[random_int(0, size(free_case))]; // TODO : fix if size = 0
     grid[spawn.y][spawn.x] = Sprite::Food;
+}
+
+void Playground::random_wall(int quantity)
+{
+    std::vector<Position> spawn_zone {};
+    for (int y{1}; y<height-1; y++){
+        for (int x{1}; x<width-1; x++){
+            spawn_zone.push_back(Position (y, x));
+        }
+    }
+    for (int i{0}; i<quantity; i++)
+    {
+        Position spawn = spawn_zone[random_int(0, size(spawn_zone))]; // TODO : fix if size = 0
+        grid[spawn.y][spawn.x] = Sprite::Wall;
+    }
+}
+
+void Playground::custom_lvl()
+{
+    //  TODO
 }
 
 bool Playground::snake_collider(Snake &snake)
@@ -59,7 +79,6 @@ bool Playground::snake_collider(Snake &snake)
             return false;
     }
 }
-
 
 bool Playground::is_space_game(Position p)
 {

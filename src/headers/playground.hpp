@@ -21,6 +21,8 @@ struct Playground
     void draw_walls();
     void draw_snake(Snake snake);
     void draw_food();
+    void random_wall(int quantity);
+    void custom_lvl();
     bool snake_collider(Snake &snake);
     bool is_space_game(Position p);
     void display();

@@ -37,6 +37,47 @@ int GameState::board_size(int board)
     }
 }
 
+int GameState::select_difficulty()
+{
+    int difficulty{};
+
+    std::cout << "Choisissez le niveau de difficulté :\n";
+    std::cout << "1. Aucune\n";
+    std::cout << "2. Facile \n";
+    std::cout << "3. Moyen \n";
+    std::cout << "4. Difficile \n" << std::endl;
+    do {
+        if (std::cin.fail()) {
+            std::cout << "Veuillez entrer le numéro du niveau" << std::endl;
+            std::cin.clear();
+            std::cin.ignore(255, '\n');
+        }
+        std::cout << "Niveau n°";
+        std::cin >> difficulty;
+    } while (difficulty <=0 || difficulty >4);
+    std::cout << std::endl;
+    return difficulty;
+}
+
+void GameState::game_level(Playground &playground, int difficulty, int board_size)
+{
+    switch (difficulty)
+    {
+        case 1 : break;
+        case 2 : 
+            playground.random_wall(static_cast<int>(board_size/5));
+            break;
+        case 3 : 
+            playground.custom_lvl();
+            break;
+        case 4 : 
+            playground.custom_lvl();
+            playground.random_wall(static_cast<int>(board_size/5));
+            break;
+        default: break;
+    }
+}
+
 void GameState::create_game()
 {
     int size {board_size(select_board())};
@@ -45,10 +86,12 @@ void GameState::create_game()
         size, 
         std::vector<std::vector<Sprite>> (size, std::vector(size, Sprite::Default))
     };
+
+    game_level(playground, select_difficulty(), size);
     playground.draw_walls();
     playground.draw_food();
 
     int middle{static_cast<int>(size/2)};
     int lenght{3};
-    snake = Snake {{middle, middle-lenght}, lenght, Direction::RIGHT};
+    snake = Snake {{middle, lenght+2}, lenght, Direction::RIGHT};
 }

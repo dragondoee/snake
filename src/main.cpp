@@ -6,36 +6,13 @@
 #include "playground.hpp"
 #include "snake.hpp"
 #include "gamestate.hpp"
-
-terminal_ctrl::KeyCode key_up    {};
-terminal_ctrl::KeyCode key_down  {};
-terminal_ctrl::KeyCode key_left  {};
-terminal_ctrl::KeyCode key_right {};
-
-void controls(int mode)
-{
-    switch (mode)
-    {
-        case 1 : 
-            key_up    = terminal_ctrl::KeyCode::KEY_UP;
-            key_down  = terminal_ctrl::KeyCode::KEY_DOWN;
-            key_left  = terminal_ctrl::KeyCode::KEY_LEFT;
-            key_right = terminal_ctrl::KeyCode::KEY_RIGHT;
-            break;
-        case 2 : 
-            key_up    = terminal_ctrl::KeyCode::KEY_z;
-            key_down  = terminal_ctrl::KeyCode::KEY_s;
-            key_left  = terminal_ctrl::KeyCode::KEY_q;
-            key_right = terminal_ctrl::KeyCode::KEY_d;
-            break;
-        default: break;
-    }
-}
+#include "controls.hpp"
 
 int main() {
     GameState game {};
     game.create_game();
-    controls(game.select_controls());
+    Controls controls;
+    controls.set_controls(game.select_controls());
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -78,16 +55,16 @@ int main() {
             }
 
             // Snake directions
-            if (*key == key_up) {
+            if (*key == controls.key_up) {
                 game.snake.set_direction(Direction::UP);
             } 
-            else if (*key == key_down) {
+            else if (*key == controls.key_down) {
                 game.snake.set_direction(Direction::DOWN);
             } 
-            else if (*key == key_left) {
+            else if (*key == controls.key_left) {
                 game.snake.set_direction(Direction::LEFT);
             } 
-            else if (*key == key_right) {
+            else if (*key == controls.key_right) {
                 game.snake.set_direction(Direction::RIGHT);
             } 
         }

@@ -23,6 +23,9 @@ Méthodes qui concernent l'ensemble du jeu de base.
 
     Gestion des menus, initialisation du plateau, de la première portion de nourriture ainsi que du serpent.
 
+- Controls :
+Structure pour stocker les informations sur les contrôles et les définir. Choix entre les flèches et zqsd.
+
 ## Améliorations
 - Murs internes :
 

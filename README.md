@@ -13,7 +13,8 @@ Méthodes qui concernent le serpent et ses déplacements.
 Méthodes qui concernent le plateau de jeu et ses cases.
 
     std::vector> grid :
-    J'ai préféré ce type à  std::vector qui est similaire, pour la facilité de génération par défaut de la map.
+    J'ai préféré ce type à std::vector<std::string> qui est similaire, pour la facilité de génération par défaut de la map.
+    J'ai néamoins utilisé le second type pour les modèles de murs internes.
 
     enum class Sprite :
     J'ai choisi de stocker l'apparence de chaque case dans un enum afin d'avoir des options limitées, stockées au même endroit et où il est simple de changer le caractère sans impacter tout le code.
@@ -25,6 +26,8 @@ Méthodes qui concernent l'ensemble du jeu de base.
 
 - Controls :
 Structure pour stocker les informations sur les contrôles et les définir. Choix entre les flèches et zqsd.
+
+  J'ai décidé de mettre cette partie à part afin d'avoir un fichier main propre, et pour pouvoir gérer les contrôles plus facilement en cas de maintient ou d'évolution du projet.
 
 ## Améliorations
 - Murs internes :

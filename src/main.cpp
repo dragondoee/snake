@@ -51,8 +51,10 @@ int main() {
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
+        std::string_view default_color = ansi_code_from_color_code(terminal_ctrl::ColorCode::GREY);
+        std::string_view red_color = ansi_code_from_color_code(terminal_ctrl::ColorCode::RED);
 
-        std::cout << "Snake : Score - " << game.snake.score << "\n";
+        std::cout << default_color << "Snake : Score (" << game.snake.score << ")\n" << default_color;
 
         // ---
         if (!game.gameover)
@@ -63,11 +65,11 @@ int main() {
             game.playground.display();
         }
         else {
-            std::cout << "FIN DU JEU" << "\n";
+            std::cout << red_color << "\n - FIN DU JEU - SCORE TOTAL DE " << game.snake.score << "\n" << red_color;
         }
         // ---
 
-        std::cout << "Appuyez sur Echap pour quitter\n";
+        std::cout << default_color << "\nAppuyez sur Echap pour quitter \n" << default_color;
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {

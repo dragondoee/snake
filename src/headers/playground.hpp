@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <terminal_ctrl.hpp>
 #include "snake.hpp"
 #include "position.hpp"
 
@@ -28,3 +29,5 @@ struct Playground
     std::vector<Position> get_default_case();
     void display();
 };
+
+terminal_ctrl::ColorCode sprite_color(Sprite const sprite);

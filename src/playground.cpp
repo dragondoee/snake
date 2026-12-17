@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 
+#include <terminal_ctrl.hpp>
 #include "gamestate.hpp"
 #include "playground.hpp"
 #include "random.hpp"
@@ -148,11 +149,25 @@ std::vector<Position> Playground::get_default_case()
     return default_case;
 }
 
+terminal_ctrl::ColorCode sprite_color(Sprite const sprite) {
+    switch (sprite)
+    {
+        case Sprite::Wall       : return terminal_ctrl::ColorCode::WHITE;
+        case Sprite::SnakeHead  : return terminal_ctrl::ColorCode::GREEN;
+        case Sprite::Snake      : return terminal_ctrl::ColorCode::GREEN;
+        case Sprite::Food       : return terminal_ctrl::ColorCode::RED;
+        case Sprite::Default    : return terminal_ctrl::ColorCode::DARKGREY;
+
+        default: return terminal_ctrl::ColorCode::DARKGREY;
+    }
+}
+
 void Playground::display()
 {
     for (int y{0}; y<height; y++){
         for (int x{0}; x<width; x++){
-            std::cout << static_cast<char>(grid[y][x]);
+            std::string_view color = ansi_code_from_color_code(sprite_color(grid[y][x]));
+            std::cout << color << static_cast<char>(grid[y][x]) << color;
         }
         std::cout << std::endl;
     }

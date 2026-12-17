@@ -30,6 +30,12 @@ Gestion des menus, initialisation du plateau, de la première portion de nourrit
 3. Difficile : Combinaison du niveau facile et moyen (murs aléatoires en plus du modèle)
 
 - Contrôles personnalisables
+- Couleurs du terminale
+
+Serpent : Vert
+Nourriture : Rouge
+Case par défaut : Gris foncé
+Mur : Blanc
 
 Menu pour choisir son mode de contrôles entre les flèches et zqsd. 
 

@@ -5,16 +5,28 @@ Développé et testé sur Linux (kubuntu)
 
 ## Organisation du code et choix d'implémentation
 - Snake :
-Méthodes qui concernent le serpent et ses déplacements
+Méthodes qui concernent le serpent et ses déplacements.
 
 - Playground :
-Méthodes qui concernent le plateau de jeu et ses cases
+Méthodes qui concernent le plateau de jeu et ses cases.
+
+std::vector<std::vector<char>> grid :
+J'ai préféré ce type à  std::vector<std::string> qui est similaire, pour la facilité de génération par défaut de la map.
+
+enum class Sprite :
+J'ai choisis de stocker l'apparence de chaque case dans un enum afin d'avoir des options limités, stockés au même endroit et où il est simple de changer le charactère sans impacter tout le code.
 
 - GameState :
-Méthodes qui concernent l'ensemble du jeu de base
+Méthodes qui concernent l'ensemble du jeu de base.
+
+Gestion des menus, initialisation du plateau, de la première portion de nourriture ainsi que du serpent.
 
 ## Améliorations
-- Murs internes (prévus)
+- Murs internes :
+
+1. Facile : taille du plateau/5 nombres de murs aléatoires ajoutés
+2. Moyen : modèle de murs internes
+3. Difficile : Combinaison du niveau facile et moyen (murs aléatoires en plus du modèle)
 
 ## Problèmes rencontrées et solutions trouvées
 
@@ -32,5 +44,8 @@ J'avais fait une erreur dans la méthode snake.move() qui limitait la taille de 
 J'appellais la fonction snake.eat_food() dans une méthode de Playground, mais le score n'augmentais pas et le corps ne grandissait pas.
 Je n'avais pas mis le snake en référence. A un moment je m'étais posé la question pour les ref mais je m'étais dit que vu qu'on appellait une méthode de Snake, c'était pas Playground qui modifiait les variables mais Snake donc qu'il n'y avait pas besoin, et au final non, il y avait besoin.
 
-### 5. Const
-Pas un problème, mais je pense que mon code est améliorable au niveau des const. Je n'en ai pas mis, mais ça serais peut-être mieux à certains endroits.
+### 5. Murs internes
+J'ai décidé d'utiliser une génération aléatoire de murs internes, à la fois pour permettre une variété de niveau mais aussi pour éviter de stocker un template fixe. Il n'y a pas assez de mur aléatoire pour qu'il y ait un risque significatif de bloqué la nourriture. Le problème que je rencontre pour l'instant, est qu'un mur peut être généré à la case devant la tête du serpent, donc au lancement du jeu, le joueur perd instantanément. Je dois donc réfléchir à un moyen de sécuriser le serpent au démarrage.
+
+Une autre difficulté est la génération d'un modèle de mur interne. J'ai imagniné un modèle sur papier, mais je ne trouve pas comment le générer en code d'une bonne façon, et comment l'adapter pour les différentes tailles.
+Au final, je suis partie sur un switch pour adapter à la taille et un tableau de string avec le modèle dessiné à la miain. L'avantage c'est que c'est très visuel donc on voit directement le résultat, désavantage c'est que c'est mis à la main donc ça complique la maintenance et l'évolution. Si je change la taille de mes plateaux, je devrais manuellement changer les modèles, je peux difficilement ajouter de la diversité ou sinon ça me donne un code très long. Par défaut dans le modèle, je ne prends pas en compte les murs limites et 1ère ligne/colonne libre autour, et je recopie le schéma en miroir (y, -y)

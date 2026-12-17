@@ -31,8 +31,8 @@ int main() {
         // ---
         if (!game.gameover)
         {
-            game.gameover = game.playground.snake_collider(game.snake);
-            game.snake.move();
+            // game.gameover = game.playground.snake_collider(game.snake);
+            // game.snake.move();
             game.playground.draw_snake(game.snake);
             game.playground.display();
         }

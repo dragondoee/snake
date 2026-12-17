@@ -50,10 +50,61 @@ void Playground::random_wall(const int quantity)
     }
 }
 
+std::vector<std::string> get_motif(int width)
+{
+    switch (width)
+    {
+        case 15:
+            return {
+                {"##..###..##"},
+                {"#.........#"},
+                {".....#....."},
+                {"#...###...#"},
+            };
+        case 20:
+            return {
+                {"###...####...###"},
+                {"#......##......#"},
+                {"#..............#"},
+                {""},
+                {"#......##......#"},
+                {"#.....####.....#"},
+            };
+        case 30:
+            return {
+                {".####.....######.....####."},
+                {".#..........##..........#."},
+                {".#......................#."},
+                {".#......................#."},
+                {""},
+                {""},
+                {".#......................#."},
+                {".#..........##..........#."},
+                {".#.........####.........#."},
+                {".####.....######.....####."},
+            };
+        default:
+            return {{""}};
+    }
+}
+
 void Playground::custom_lvl()
 {
-    //  TODO
+    std::vector<std::string> motif {get_motif(width)};
+
+    for (int y{0}; y < static_cast<int>(size(motif)); y++)
+    {
+        for (int x{0}; x < static_cast<int>(size(motif[y])); x++)
+        {
+            if (static_cast<char>(motif[y][x]) == static_cast<char>(Sprite::Wall))
+            {
+                grid[y+2][x+2] = Sprite::Wall;
+                grid[height-3-y][x+2] = Sprite::Wall;
+            }
+        }
+    }
 }
+
 
 bool Playground::snake_collider(Snake &snake)
 {

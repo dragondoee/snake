@@ -26,7 +26,7 @@ int GameState::select_board()
     return board;
 }
 
-int GameState::board_size(int board)
+int GameState::board_size(const int board)
 {
     switch (board)
     {
@@ -59,7 +59,7 @@ int GameState::select_difficulty()
     return difficulty;
 }
 
-void GameState::game_level(Playground &playground, int difficulty, int board_size)
+void GameState::game_level(Playground &playground, const int difficulty, const int board_size)
 {
     switch (difficulty)
     {

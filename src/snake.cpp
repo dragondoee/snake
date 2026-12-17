@@ -11,7 +11,7 @@ Position Snake::val_direction(Direction dir){
     }
 }
 
-Snake::Snake(Position spawn, int length, Direction dir)
+Snake::Snake(const Position spawn, const int length, const Direction dir)
     : body{spawn}, butt{spawn}, direction{dir}, score{0}
 {
     Position step{val_direction(dir)};
@@ -27,12 +27,12 @@ Snake::Snake(Position spawn, int length, Direction dir)
     butt = {current.y - step.y, current.x - step.x};
 }
 
-void Snake::set_direction(Direction next_direction)
+void Snake::set_direction(const Direction next_direction)
 {
     direction = next_direction;
 }
 
-Position Snake::next_position(Position current_position)
+Position Snake::next_position(const Position current_position)
 {
     Position step{val_direction(direction)};
 

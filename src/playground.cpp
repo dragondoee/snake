@@ -17,7 +17,7 @@ void Playground::draw_walls()
     }
 }
 
-void Playground::draw_snake(Snake snake)
+void Playground::draw_snake(const Snake snake)
 {
     grid[snake.butt.y][snake.butt.x] = Sprite::Default;
     for(Position part : snake.body)
@@ -37,7 +37,7 @@ void Playground::draw_food()
     }
 }
 
-void Playground::random_wall(int quantity)
+void Playground::random_wall(const int quantity)
 {
     std::vector<Position> spawn_zone {get_default_case()};
     for (int i{0}; i<quantity; i++)
@@ -73,7 +73,7 @@ bool Playground::snake_collider(Snake &snake)
     }
 }
 
-bool Playground::is_space_game(Position p)
+bool Playground::is_space_game(const Position p)
 {
     if (p.y < height && p.x < width) {
         return grid[p.y][p.x] == Sprite::Default;

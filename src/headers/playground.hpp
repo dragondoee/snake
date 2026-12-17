@@ -19,12 +19,12 @@ struct Playground
     std::vector<std::vector<Sprite>> grid{};
 
     void draw_walls();
-    void draw_snake(Snake snake);
+    void draw_snake(const Snake snake);
     void draw_food();
-    void random_wall(int quantity);
+    void random_wall(const int quantity);
     void custom_lvl();
     bool snake_collider(Snake &snake);
-    bool is_space_game(Position p);
+    bool is_space_game(const Position p);
     std::vector<Position> get_default_case();
     void display();
 };

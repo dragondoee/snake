@@ -11,7 +11,7 @@ struct GameState
 
     void create_game();
     int select_board();
-    int board_size(int board);
+    int board_size(const int board);
     int select_difficulty();
-    void game_level(Playground &playground, int difficulty, int size);
+    void game_level(Playground &playground, const int difficulty, const int size);
 };

@@ -44,7 +44,10 @@ void Playground::random_wall(const int quantity)
     {
         if (size(spawn_zone)>0)
         {
-            Position spawn = spawn_zone[random_int(0, size(spawn_zone))];
+            Position spawn{};
+            do {
+                spawn = spawn_zone[random_int(0, size(spawn_zone))];
+            } while (spawn.y == static_cast<int>(height/2));
             grid[spawn.y][spawn.x] = Sprite::Wall;
         }
     }
@@ -104,7 +107,6 @@ void Playground::custom_lvl()
         }
     }
 }
-
 
 bool Playground::snake_collider(Snake &snake)
 {

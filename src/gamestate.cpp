@@ -95,3 +95,23 @@ void GameState::create_game()
     int lenght{3};
     snake = Snake {{middle, lenght+2}, lenght, Direction::RIGHT};
 }
+
+int GameState::select_controls()
+{
+    int mode{};
+
+    std::cout << "Choisissez votre mode de contrôles :\n";
+    std::cout << "1. Flèches\n";
+    std::cout << "2. zqsd \n" << std::endl;
+    do {
+        if (std::cin.fail()) {
+            std::cout << "Veuillez entrer le numéro de l'option choisie" << std::endl;
+            std::cin.clear();
+            std::cin.ignore(255, '\n');
+        }
+        std::cout << "Mode n°";
+        std::cin >> mode;
+    } while (mode <=0 || mode >2);
+    std::cout << std::endl;
+    return mode;
+}

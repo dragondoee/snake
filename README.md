@@ -29,6 +29,10 @@ Gestion des menus, initialisation du plateau, de la première portion de nourrit
 2. Moyen : modèle de murs internes
 3. Difficile : Combinaison du niveau facile et moyen (murs aléatoires en plus du modèle)
 
+- Contrôles personnalisables
+
+Menu pour choisir son mode de contrôles entre les flèches et zqsd. 
+
 ## Problèmes rencontrées et solutions trouvées
 
 ### 1. Commencer et trouver une structure de code

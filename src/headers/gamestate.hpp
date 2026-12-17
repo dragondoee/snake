@@ -14,4 +14,5 @@ struct GameState
     int board_size(const int board);
     int select_difficulty();
     void game_level(Playground &playground, const int difficulty, const int size);
+    int select_controls();
 };

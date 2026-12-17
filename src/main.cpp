@@ -7,10 +7,10 @@
 #include "snake.hpp"
 #include "gamestate.hpp"
 
-terminal_ctrl::KeyCode key_up;
-terminal_ctrl::KeyCode key_down;
-terminal_ctrl::KeyCode key_left;
-terminal_ctrl::KeyCode key_right;
+terminal_ctrl::KeyCode key_up    {};
+terminal_ctrl::KeyCode key_down  {};
+terminal_ctrl::KeyCode key_left  {};
+terminal_ctrl::KeyCode key_right {};
 
 void controls(int mode)
 {

@@ -100,4 +100,6 @@ int main() {
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
+
+    return 0;
 }
